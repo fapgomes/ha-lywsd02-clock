@@ -32,5 +32,16 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.14"
-      - run: pip install -r requirements_test.txt
+      # Resolve which homeassistant pytest-homeassistant-custom-component pulls
+      # in, then install with that release's package_constraints.txt so
+      # transitive deps (habluetooth, bleak, serialx, ...) match what HA pins
+      # instead of floating to the latest PyPI release.
+      - name: Install test requirements with Home Assistant constraints
+        run: |
+          ha_version=$(pip install --dry-run --quiet --report - -r requirements_test.txt \
+            | python -c 'import json, sys; print(next(i["metadata"]["version"] for i in json.load(sys.stdin)["install"] if i["metadata"]["name"].lower() == "homeassistant"))')
+          echo "Home Assistant ${ha_version}"
+          curl -fsSL -o "$RUNNER_TEMP/ha-constraints.txt" \
+            "https://raw.githubusercontent.com/home-assistant/core/${ha_version}/homeassistant/package_constraints.txt"
+          pip install -r requirements_test.txt -c "$RUNNER_TEMP/ha-constraints.txt"
       - run: pytest -q

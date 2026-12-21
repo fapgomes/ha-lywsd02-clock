@@ -6,6 +6,8 @@ pytest-homeassistant-custom-component
 # so they must be listed explicitly here for `pip install -r` to be
 # sufficient for pytest collection. Left unpinned so they track the HA
 # version pulled in by pytest-homeassistant-custom-component (a stale pin
-# broke collection when HA 2026.10 moved to serialx 1.11.0).
+# broke collection when HA 2026.10 moved to serialx 1.11.0). CI installs
+# this file with -c <that HA release's package_constraints.txt>, which pins
+# these and other transitive deps (e.g. habluetooth) to HA's versions.
 aiousbwatcher
 serialx
