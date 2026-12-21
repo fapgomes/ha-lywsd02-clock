@@ -4,6 +4,7 @@
   "bluetooth": [
     {"local_name": "LYWSD02"}
   ],
+  "categories": ["sensors.temperature_humidity"],
   "codeowners": ["@fapgomes"],
   "config_flow": true,
   "dependencies": ["bluetooth_adapters"],
